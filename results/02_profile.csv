@@ -1,0 +1,9 @@
+check_name,rides
+Raw rides,6115982
+Duplicate ride_id (extra copies),35
+Under 1 minute,158905
+Over 24 hours,5302
+Missing or odd rider type,0
+Clean rides (kept),5951740
+Clean rides with no start station,1196289
+Clean rides with no end station,1237528
