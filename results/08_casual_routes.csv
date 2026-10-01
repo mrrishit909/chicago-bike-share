@@ -1,0 +1,11 @@
+from_station,to_station,round_trip,casual_rides,avg_min
+Navy Pier,Navy Pier,yes,9462,34.7
+DuSable Lake Shore Dr & Monroe St,DuSable Lake Shore Dr & Monroe St,yes,5608,32.2
+DuSable Lake Shore Dr & Monroe St,Navy Pier,no,4766,24.3
+Michigan Ave & Oak St,Michigan Ave & Oak St,yes,3509,42.5
+Navy Pier,DuSable Lake Shore Dr & Monroe St,no,2472,26.1
+Millennium Park,Millennium Park,yes,2281,29.7
+Dusable Harbor,Dusable Harbor,yes,2193,32.1
+Shedd Aquarium,Navy Pier,no,1903,28.5
+Navy Pier,Theater on the Lake,no,1893,26.4
+Navy Pier,Millennium Park,no,1812,29.6

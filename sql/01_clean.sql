@@ -4,6 +4,8 @@
 --   2. duration between 1 minute and 24 hours: under 1 minute is a false start or re-dock,
 --      over 24 hours is a lost/stolen bike or a system error, not a ride
 --   3. rider type must be 'member' or 'casual'
+--   4. the ride starts inside the year studied (Sep 2025 - Aug 2026); the September file
+--      also holds rides that started late on Aug 31
 -- Rides with no station name are KEPT (dockless e-bikes); station questions filter them out themselves.
 
 DROP TABLE IF EXISTS trips;
@@ -28,7 +30,8 @@ SELECT
 FROM first_of_id
 WHERE copy_no = 1
   AND (julianday(ended_at) - julianday(started_at)) * 1440 BETWEEN 1 AND 1440
-  AND member_casual IN ('member', 'casual');
+  AND member_casual IN ('member', 'casual')
+  AND started_at >= '2025-09-01' AND started_at < '2026-09-01';
 
 -- indexes for the questions that group or filter on these columns
 CREATE INDEX idx_trips_type_month   ON trips (member_casual, month);
