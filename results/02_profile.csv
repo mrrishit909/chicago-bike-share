@@ -1,10 +1,10 @@
 check_name,rides
 Raw rides,6115982
 Duplicate ride_id (extra copies),35
-Under 1 minute,158905
+Under 1 minute,158904
 Over 24 hours,5302
 Missing or odd rider type,0
 Started outside Sep 2025 - Aug 2026,225
-Clean rides (kept),5951515
-Clean rides with no start station,1196254
-Clean rides with no end station,1237479
+Clean rides (kept),5951516
+Clean rides with no start station,1196255
+Clean rides with no end station,1237480

@@ -2,7 +2,7 @@
 -- One row per check, so the whole profile reads as a small table.
 WITH raw AS (
     SELECT ride_id, member_casual, started_at,
-           (julianday(ended_at) - julianday(started_at)) * 1440 AS dur,
+           ROUND((julianday(ended_at) - julianday(started_at)) * 86400000) / 60000.0 AS dur,   -- exact ms -> minutes
            ROW_NUMBER() OVER (PARTITION BY ride_id ORDER BY started_at) AS copy_no
     FROM trips_raw
 )

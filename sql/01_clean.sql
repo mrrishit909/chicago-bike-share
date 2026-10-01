@@ -20,7 +20,7 @@ SELECT
     member_casual,
     started_at,
     ended_at,
-    ROUND((julianday(ended_at) - julianday(started_at)) * 1440, 2)  AS duration_min,
+    ROUND(ROUND((julianday(ended_at) - julianday(started_at)) * 86400000) / 60000.0, 2) AS duration_min,
     CAST(strftime('%H', started_at) AS INTEGER)                    AS start_hour,
     CAST(strftime('%w', started_at) AS INTEGER)                    AS weekday,     -- 0 = Sunday
     strftime('%Y-%m', started_at)                                  AS month,
@@ -29,7 +29,8 @@ SELECT
     start_lat, start_lng, end_lat, end_lng
 FROM first_of_id
 WHERE copy_no = 1
-  AND (julianday(ended_at) - julianday(started_at)) * 1440 BETWEEN 1 AND 1440
+  -- whole milliseconds, not float minutes: a ride of exactly 60.000 s is 0.99999994 'minutes' in floating point
+  AND ROUND((julianday(ended_at) - julianday(started_at)) * 86400000) BETWEEN 60000 AND 86400000
   AND member_casual IN ('member', 'casual')
   AND started_at >= '2025-09-01' AND started_at < '2026-09-01';
 
